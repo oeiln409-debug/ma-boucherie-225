@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ma Boucherie - viande et bétail</title>
+  <meta name="description" content="Commandez de la viande fraîche ou réservez des animaux vivants sur WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;600;700&display=display" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --soft: #fff;
+      --ink: #1c241f;
+      --mute: #667068;
+      --line: #e4ddd0;
+      --green: #17402c;
+      --gold: #d9a441;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Work Sans", system-ui, sans-serif; }
+    header { background: var(--green); color: #fff; text-align: center; padding: 44px 16px 36px; border-bottom: 3px solid var(--gold); }
+    h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.2; }
+    h1 { font-size: clamp(2.6rem, 11vw, 4.4rem); }
+    h2 { margin: 38px 0 16px; font-size: 1.9rem; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    h3 { font-size: 1.3rem; }
+    header p { margin: 6px 0 0; opacity: .9; }
+    .wrap { max-width: 900px; margin: auto; padding: 16px; }
+    nav { display: flex; gap: 8px; }
+    nav a { flex: 1; text-align: center; border: 1px solid var(--green); border-radius: 6px; padding: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    ol { color: var(--mute); padding-left: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .card { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .photo { height: 180px; display: grid; place-items: center; background: linear-gradient(135deg, #ebe3d4, #d8cfbd); color: var(--green); font-size: 4rem; }
+    .body { padding: 14px; }
+    .price { color: var(--mute); margin: 4px 0 12px; }
+    .qty { display: flex; justify-content: space-between; align-items: center; }
+    button, .cart-button { font: 700 1.05rem "Work Sans", system-ui, sans-serif; border: 0; border-radius: 6px; background: var(--green); color: #fff; min-width: 46px; height: 46px; cursor: pointer; }
+    label { display: block; font-weight: 700; margin-top: 14px; }
+    input, select { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid var(--mute); border-radius: 6px; background: var(--soft); color: var(--ink); }
+    #delivery, #seller { width: 100%; margin-top: 18px; background: var(--gold); color: var(--ink); }
+    .bar { position: sticky; bottom: 0; z-index: 10; background: var(--green); color: #fff; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    .cart-button { background: var(--gold); color: #1c241f; display: flex; align-items: center; padding: 0 20px; text-decoration: none; }
+    .seller-ok { min-height: 24px; color: var(--mute); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ma Boucherie</h1>
+    <p>Viande fraîche et animaux vivants</p>
+  </header>
+
+  <main class="wrap">
+    <nav aria-label="Sections">
+      <a href="#viande">Viande</a>
+      <a href="#vivants">Animaux vivants</a>
+    </nav>
+    <ol>
+      <li>Choisissez vos produits.</li>
+      <li>Indiquez votre nom et votre quartier.</li>
+      <li>Envoyez la commande sur WhatsApp.</li>
+    </ol>
+
+    <h2 id="viande">Viande</h2>
+    <div class="grid" id="meat"></div>
+    <button id="delivery">Pack fêtes : 3 kg de mouton + 2 poulets</button>
+
+    <h2 id="vivants">Animaux vivants</h2>
+    <div class="grid" id="live"></div>
+
+    <h2>Livraison</h2>
+    <label for="name">Votre nom</label>
+    <input id="name" autocomplete="name">
+    <label for="area">Quartier</label>
+    <input id="area">
+    <label for="payment">Paiement</label>
+    <select id="payment">
+      <option>Espèces à la livraison</option>
+      <option>Wave</option>
+      <option>Orange Money</option>
+      <option>MTN MoMo</option>
+    </select>
+    <label for="time">Livraison souhaitée</label>
+    <select id="time">
+      <option>Le matin</option>
+      <option>L'après-midi</option>
+      <option>Le soir</option>
+    </select>
+
+    <h2>Devenir vendeur</h2>
+    <p>Envoyez votre demande. Nous vous répondrons sur WhatsApp.</p>
+    <label for="sellerName">Nom du vendeur</label>
+    <input id="sellerName">
+    <label for="sellerPhone">Numéro de téléphone</label>
+    <input id="sellerPhone" type="tel">
+    <label for="sellerArea">Quartier</label>
+    <input id="sellerArea">
+    <label for="sellerProduct">Ce que vous vendez</label>
+    <input id="sellerProduct" placeholder="Moutons, chèvres, poulets…">
+    <button id="seller">Envoyer ma demande</button>
+    <p id="sellerStatus" class="seller-ok" role="status"></p>
+  </main>
+
+  <div class="bar">
+    <div id="summary" role="status">Panier vide</div>
+    <a class="cart-button" id="order" href="https://wa.me/225586671436" target="_blank" rel="noopener">Commander</a>
+  </div>
+
+  <script>
+    const WHATSAPP = "225586671436";
+    const products = [
+      { name: "Viande de bœuf", unit: "kg", emoji: "🥩", group: "meat" },
+      { name: "Viande de mouton", unit: "kg", emoji: "🍖", group: "meat" },
+      { name: "Poulet", unit: "pièce", emoji: "🍗", group: "meat" },
+      { name: "Viande de chèvre", unit: "kg", emoji: "🥩", group: "meat" },
+      { name: "Mouton vivant", unit: "tête", emoji: "🐑", group: "live" },
+      { name: "Chèvre vivante", unit: "tête", emoji: "🐐", group: "live" },
+      { name: "Bœuf vivant", unit: "tête", emoji: "🐂", group: "live" }
+    ];
+    const quantities = products.map(() => 0);
+
+    function updateSummary() {
+      const lines = products
+        .map((product, index) => quantities[index] ? `${product.name} : ${quantities[index]} ${product.unit}` : "")
+        .filter(Boolean);
+      document.getElementById("summary").textContent = lines.length ? lines.join(" · ") : "Panier vide";
+    }
+
+    products.forEach((product, index) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="photo" aria-hidden="true">${product.emoji}</div>
+        <div class="body">
+          <h3>${product.name}</h3>
+          <div class="price">Prix à confirmer</div>
+          <div class="qty">
+            <button type="button" aria-label="Retirer ${product.name}">−</button>
+            <b>0 ${product.unit}</b>
+            <button type="button" aria-label="Ajouter ${product.name}">+</button>
+          </div>
+        </div>`;
+      const minus = card.querySelectorAll("button")[0];
+      const plus = card.querySelectorAll("button")[1];
+      const total = card.querySelector("b");
+      function change(amount) {
+        quantities[index] = Math.max(0, quantities[index] + amount);
+        total.textContent = `${quantities[index]} ${product.unit}`;
+        updateSummary();
+      }
+      minus.addEventListener("click", () => change(-1));
+      plus.addEventListener("click", () => change(1));
+      product.change = change;
+      document.getElementById(product.group).appendChild(card);
+    });
+
+    ["name", "area"].forEach(id => {
+      const field = document.getElementById(id);
+      field.value = localStorage.getItem(id) || "";
+      field.addEventListener("input", () => localStorage.setItem(id, field.value));
+    });
+
+    document.getElementById("delivery").addEventListener("click", () => {
+      products[1].change(3);
+      products[2].change(2);
+    });
+
+    document.getElementById("order").addEventListener("click", event => {
+      const lines = products
+        .map((product, index) => quantities[index] ? `${product.name} : ${quantities[index]} ${product.unit}` : "")
+        .filter(Boolean);
+      const name = document.getElementById("name").value.trim();
+      const area = document.getElementById("area").value.trim();
+      if (!lines.length || !name || !area) {
+        event.preventDefault();
+        document.getElementById("summary").textContent = "Ajoutez un produit, votre nom et votre quartier.";
+        return;
+      }
+      const message = [
+        "Bonjour, je voudrais commander :", ...lines,
+        `Nom : ${name}`,
+        `Quartier : ${area}`,
+        `Paiement : ${document.getElementById("payment").value}`,
+        `Livraison : ${document.getElementById("time").value}`
+      ].join("\n");
+      event.currentTarget.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    });
+
+    document.getElementById("seller").addEventListener("click", () => {
+      const fields = ["sellerName", "sellerPhone", "sellerArea", "sellerProduct"];
+      const values = fields.map(id => document.getElementById(id).value.trim());
+      if (values.some(value => !value)) {
+        document.getElementById("sellerStatus").textContent = "Remplissez les quatre champs.";
+        return;
+      }
+      const message = [
+        "Bonjour, je voudrais vendre sur Ma Boucherie.",
+        `Nom : ${values[0]}`,
+        `Téléphone : ${values[1]}`,
+        `Quartier : ${values[2]}`,
+        `Produits : ${values[3]}`
+      ].join("\n");
+      document.getElementById("sellerStatus").textContent = "";
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
